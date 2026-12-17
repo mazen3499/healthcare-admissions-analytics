@@ -6,9 +6,11 @@
 
 <p>
   <img src="https://img.shields.io/badge/Power%20BI-PBIX%20%2B%20DAX-A81228?style=for-the-badge&logo=powerbi&logoColor=white" alt="Power BI" />
-  <img src="https://img.shields.io/badge/Python-3.13-13233F?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Python-3.14-13233F?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/Pandas-ETL%20Pipeline-13233F?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas" />
   <img src="https://img.shields.io/badge/SciPy-BH--FDR%20Audit-13233F?style=for-the-badge&logo=scipy&logoColor=white" alt="SciPy" />
+  <a href="https://github.com/mazen3499/healthcare-admissions-analytics/actions/workflows/notebook-ci.yml"><img src="https://github.com/mazen3499/healthcare-admissions-analytics/actions/workflows/notebook-ci.yml/badge.svg" alt="Notebook CI" /></a>
+  <a href="https://mazen3499.github.io/healthcare-admissions-analytics/"><img src="https://img.shields.io/badge/Live%20Report-GitHub%20Pages-A81228?style=for-the-badge&logo=github&logoColor=white" alt="Live interactive report" /></a>
 </p>
 
 <table>
@@ -40,11 +42,19 @@
 
 <img src="assets/overview.png" alt="Healthcare Admissions Power BI Executive Overview" width="100%" />
 
+<p>
+  <a href="https://mazen3499.github.io/healthcare-admissions-analytics/"><strong>Live interactive report</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="docs/data_dictionary.md"><strong>Data dictionary</strong></a>
+</p>
+
 </div>
 
 ---
 
 ## Project Overview
+
+An independent portfolio project: self-initiated, not a course assignment or a client brief.
 
 This project audits five years of hospital inpatient admission records (`May 2019 - May 2024`) covering patient demographics, six medical conditions, five insurance payers, admission urgency, length of stay, and episode billing.
 
@@ -97,8 +107,25 @@ flowchart LR
 - **$139.65M Duplicate Inflation Removed:** Exactly `5,500` repeat rows appear starting at index `50,000` (`4,966` with drifted patient ages), inflating raw billing by `10.9%` alongside `96` negative/zero bills and `44,604` formatting defects across patient, doctor, and hospital names.
 - **6.5x Daily Cost Compression Across Stay Bands:** Total billing shows no correlation with length of stay (`r = -0.005`, `p = 0.3146`). Because episode bills stay flat around `$25.6K`, weighted daily cost drops from `$6,380/day` (`1-7d`) to `$982/day` (`22-30d`).
 - **2.05x Unweighted Average Distortion:** Simple episode averages (`$3,391.53/day`) more than double true system daily cost (`$1,651.98/day`) due to right-skew (`4.46`) on short stays, making ratio-of-sums DAX (`DIVIDE(SUM(Billing), SUM(LOS))`) mandatory.
-- **Zero Pricing Bias Across Segments:** Across `11` Kruskal-Wallis (`epsilon^2 <= 0.00006`) and Chi-Square (`Cramer's V <= 0.0117`) tests with Benjamini-Hochberg FDR adjustment, `0 / 11` are significant (`min q = 0.5240`), verifying uniform synthetic generation across all 6 conditions, 5 payers, and 3 urgency types.
+- **Zero Pricing Bias Across Segments:** Across `11` Kruskal-Wallis (`epsilon^2 <= 0.0000632`) and Chi-Square (`Cramer's V <= 0.0117`) tests with Benjamini-Hochberg FDR adjustment, `0 / 11` are significant (`min q = 0.5240`), verifying uniform synthetic generation across all 6 conditions, 5 payers, and 3 urgency types.
 - **59-Month Run-Rate Stability & Revenue Concentration:** Complete monthly volume averages `832.3` admissions (`691-911`) and tracks monthly billing closely (`r = 0.929`, `p = 2.85e-26`). Top-decile stays (`P90 >= $45,212.27`) hold steady at `9.98%` monthly share (`18.6%` of revenue), while Billing Tier 4 (`> $37.9K`) accounts for `43.0%` (`$549.3M`).
+
+---
+
+## Limitations & Entity Cardinality
+
+The data is synthetic and uniformly generated, and its structure limits what this repository can claim. Each limit below is measurable in the cleaned dataset rather than assumed:
+
+| Entity | Distinct values | Appearing exactly once | Share of admissions held by the top 10 |
+|---|---:|---:|---:|
+| Hospital | 36,958 | 89.3% | 1.14% |
+| Doctor | 39,694 | 84.3% | 0.37% |
+
+- **No entity-level benchmarking.** With `89.3%` of hospitals and `84.3%` of doctors appearing once across `49,904` admissions, the data supports population-level cost and stay analysis. It cannot rank hospitals or physicians, and no such ranking is claimed here.
+- **No patient identifier.** Each row is one admission with no patient key, so readmissions, repeat episodes, and patient-level lifetime cost cannot be measured.
+- **No cost-versus-charge split.** `Billing Amount` is a single episode figure with no payer reimbursement, allowed amount, or cost of care, which places margin and reimbursement analysis out of scope.
+
+The distribution checks agree with this reading: `0 / 11` hypothesis tests are significant (`min q = 0.5240`), which is what uniform synthetic generation produces across conditions, payers, and admission types.
 
 ---
 
@@ -177,7 +204,8 @@ healthcare-admissions-analytics/
 │   └── processed/
 │       └── healthcare_cleaned.csv        # Validated analytical dataset (49,904 x 28)
 ├── docs/
-│   └── index.html                        # Standalone interactive HTML analysis report
+│   ├── index.html                        # Standalone interactive HTML analysis report
+│   └── data_dictionary.md                # All 28 columns with derivation rules
 ├── notebooks/
 │   ├── Healthcare_Data_Analysis.ipynb    # Audit, cleaning pipeline, statistical tests & 13 charts
 │   └── notebook_theme.py                 # Visual styling module & HTML exporter
@@ -191,4 +219,9 @@ healthcare-admissions-analytics/
 
 ---
 
+## Author
+
 **Mazen Walid** · Data Analyst & Business Intelligence Developer
+
+- GitHub: [mazen3499](https://github.com/mazen3499)
+- LinkedIn: [mazen-walid](https://www.linkedin.com/in/mazen-walid)
