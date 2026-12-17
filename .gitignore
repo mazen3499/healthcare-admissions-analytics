@@ -1,0 +1,21 @@
+# IDE & Local Workspace
+.vscode/
+
+# Python & Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Power BI Local State
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# OS, Temp & Secrets
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+.env
+
+# Local Non-Repo Media
+Modern Hospital at Dawn.png
