@@ -131,7 +131,6 @@ The distribution checks agree with this reading: `0 / 11` hypothesis tests are s
 
 ## Power BI Report Architecture
 
-The workbook ([`powerbi/Healthcare.pbix`](powerbi/Healthcare.pbix)) is organized into five interactive pages styled with a custom Midnight Navy & Crimson theme ([`powerbi/healthcare_theme.json`](powerbi/healthcare_theme.json)):
 
 | Page | Analytical Scope |
 |---|---|
@@ -166,7 +165,7 @@ The workbook ([`powerbi/Healthcare.pbix`](powerbi/Healthcare.pbix)) is organized
       <strong>Explorer</strong>
     </td>
     <td align="center" width="50%">
-      <img src="assets/about.png" alt="About Report Page" width="100%" />
+      <img src="assets/data-guide.png" alt="About Report Page" width="100%" />
       <br/>
       <strong>About</strong>
     </td>
@@ -211,7 +210,6 @@ healthcare-admissions-analytics/
 │   └── notebook_theme.py                 # Visual styling module & HTML exporter
 ├── powerbi/
 │   ├── Healthcare.pbix                   # 5-page Power BI executive workbook
-│   └── healthcare_theme.json             # Custom Midnight Navy & Crimson theme
 ├── .gitignore
 ├── requirements.txt
 └── README.md
